@@ -48,6 +48,19 @@ const BotonEnlace = styled(Boton)`
   text-decoration: none;
 `;
 
+// Boton Con Parametros
+const BotonParametros = styled(Boton)`
+  background-color: ${(props) => (props.oscuro ? "#0b345b" : "#FFF")};
+  color: ${(props) => (props.oscuro ? "#FFF" : "#0b345b")};
+  border-color: ${(props) => (props.oscuro ? "#0b345b" : "#9991eb")};
+
+  &:hover {
+    border-color: ${(props) => (props.oscuro ? "#061a2d" : "#0b345b")};
+    color: ${(props) => (props.oscuro ? "#e4e4e4" : "#FFF")};
+    background-color: ${(props) => (props.oscuro ? "#061a2d" : "#0b345b")};
+  }
+`;
+
 export default function App() {
   return (
     <div>
@@ -58,6 +71,7 @@ export default function App() {
         <BotonEnlace as="a" href="index.html">
           Soy un boton enlace
         </BotonEnlace>
+        <BotonParametros oscuro>Boton con parametros</BotonParametros>
       </Container>
     </div>
   );
