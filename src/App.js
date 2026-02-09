@@ -30,15 +30,35 @@ const Boton = styled.button`
   }
 `;
 
+// Herencia
 const BotonPrimario = styled(Boton)`
-  //Estilos CSS
+  width: 90%;
+  text-align: center;
+  display: inline-block;
+`;
+
+const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+`;
+
+// Cambio de Etiqueta
+const BotonEnlace = styled(Boton)`
+  text-decoration: none;
 `;
 
 export default function App() {
   return (
     <div>
       <h1>App</h1>
-      <Boton>Enviar</Boton>
+      <Container className="botones">
+        <Boton>Enviar</Boton>
+        <BotonPrimario>Soy un Boton con Herencia</BotonPrimario>
+        <BotonEnlace as="a" href="index.html">
+          Soy un boton enlace
+        </BotonEnlace>
+      </Container>
     </div>
   );
 }
